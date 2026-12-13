@@ -1,54 +1,88 @@
-<main>
-    <h1>حلّال مكعب الروبيك</h1>
-    <p class="sub">لوّن مكعبك زي ما هو بالظبط، وهيطلعلك خطوات الحل خطوة خطوة.</p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CubeMind 3D - حلّال مكعب روبيك التفاعلي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>CubeMind 3D — حلّال مكعب روبيك</h1>
+      <p>اختر لوناً من الأسفل واضغط على مربعات المكعب لتلوينها، واسحب الخلفية لتدوير المكعب 360°.</p>
+    </header>
 
-    <section class="card">
-      <h2>١. لوّن المكعب</h2>
-      <ol class="how">
-        <li>امسك المكعب بحيث <b>الوجه الأبيض فوق</b> و<b>الوجه الأخضر قدامك</b> (من مراكز الأوجه).</li>
-        <li>اختار لون من تحت، وبعدين دوس (أو اسحب) على المربعات في الشكل المفرود.</li>
-        <li>الحروف في المنتصف هي أسماء الأوجه: <b>U</b> فوق، <b>F</b> قدام، <b>R</b> يمين، <b>L</b> شمال، <b>B</b> ورا، <b>D</b> تحت. ومراكز الأوجه ثابتة.</li>
-      </ol>
+    <main class="main-grid">
+      <!-- قسم المكعب 3D -->
+      <section class="card">
+        <h2>1. المكعب ثلاثي الأبعاد (3D)</h2>
+        <p class="hint">
+          الوضعية القياسية: <strong>الأصفر (U) فوق</strong>، <strong>الأخضر (F) أمامك</strong>، <strong>الأبيض (D) تحت</strong>.
+        </p>
 
-      <div id="palette" class="palette"></div>
+        <!-- لوحة اختيار الألوان -->
+        <div class="palette" id="palette"></div>
 
-      <div class="net-wrap" dir="ltr">
-        <div id="net" class="net"></div>
-      </div>
+        <!-- مسرح المكعب 3D -->
+        <div class="scene-wrapper" id="scene-wrapper">
+          <div class="scene" id="scene">
+            <div class="cube-3d" id="cube-3d">
+              <div class="cube-static" id="cube-static"></div>
+              <div class="cube-pivot" id="cube-pivot"></div>
+            </div>
+          </div>
 
-      <div class="actions">
-        <button id="solveBtn" class="primary">حل المكعب</button>
-        <button id="randBtn">خلط عشوائي (للتجربة)</button>
-        <button id="resetBtn">مسح الألوان</button>
-      </div>
-      <p id="msg" role="status"></p>
-    </section>
+          <div class="view-buttons">
+            <button type="button" class="chip-btn" data-rot="-28,-38">الزاوية الافتراضية</button>
+            <button type="button" class="chip-btn" data-rot="-75,0">أعلى (أصفر)</button>
+            <button type="button" class="chip-btn" data-rot="75,0">أسفل (أبيض)</button>
+            <button type="button" class="chip-btn" data-rot="-15,145">خلف (أزرق)</button>
+          </div>
+        </div>
 
-    <section class="card hidden" id="resultCard">
-      <h2>٢. خطوات الحل</h2>
-      <div class="net-wrap" dir="ltr">
-        <div id="resNet" class="net small"></div>
-      </div>
+        <div class="actions">
+          <button type="button" class="btn secondary" id="btn-reset">إعادة ضبط (محلول)</button>
+          <button type="button" class="btn secondary" id="btn-scramble">خلط عشوائي</button>
+          <button type="button" class="btn primary" id="btn-solve">احسب الحل</button>
+        </div>
 
-      <div class="now" dir="ltr">
-        <span id="curMove">ابدأ</span>
-        <small id="stepInfo">0 / 0</small>
-      </div>
+        <div class="status" id="status"></div>
+      </section>
 
-      <div class="actions center" dir="ltr">
-        <button id="restartBtn" title="من الأول">⏮</button>
-        <button id="prevBtn">◀ السابق</button>
-        <button id="playBtn" class="primary">▶ تشغيل</button>
-        <button id="nextBtn">التالي ▶</button>
-      </div>
+      <!-- قسم خطوات الحل -->
+      <section class="card">
+        <h2>2. خطوات الحل المتحركة</h2>
 
-      <div id="moves" class="moves" dir="ltr"></div>
+        <div class="step-display">
+          <div class="step-counter" id="step-counter">الخطوة 0 / 0</div>
+          <div class="current-move" id="current-move">جاهز</div>
+          <div class="move-desc" id="move-desc">اضغط «خلط عشوائي» أو لوّن مكعبك ثم اضغط «احسب الحل».</div>
+        </div>
 
-      <details class="notation">
-        <summary>إزاي أقرأ الحركات؟</summary>
-        <p>كل حرف هو وجه بتلفّه ربع لفّة في اتجاه عقارب الساعة وانت بتبص عليه:
-          <b>U</b> فوق، <b>D</b> تحت، <b>R</b> يمين، <b>L</b> شمال، <b>F</b> قدام، <b>B</b> ورا.<br>
-          علامة <b>'</b> (زي R') يعني لفّة عكس عقارب الساعة. و<b>2</b> (زي R2) يعني لفّتين.</p>
-      </details>
-    </section>
-  </main>
+        <div class="player-controls">
+          <button type="button" class="btn secondary" id="btn-prev" disabled>السابق</button>
+          <button type="button" class="btn primary" id="btn-play" disabled>تشغيل تلقائي</button>
+          <button type="button" class="btn secondary" id="btn-next" disabled>التالي</button>
+        </div>
+
+        <div class="moves-list" id="moves-list"></div>
+
+        <details class="legend">
+          <summary>دليل رموز الحركات</summary>
+          <ul>
+            <li><strong>U / U' / U2:</strong> الوجه العلوي (أصفر) — مع عقارب الساعة / عكسها / مرتين</li>
+            <li><strong>D / D' / D2:</strong> الوجه السفلي (أبيض)</li>
+            <li><strong>F / F' / F2:</strong> الوجه الأمامي (أخضر)</li>
+            <li><strong>B / B' / B2:</strong> الوجه الخلفي (أزرق)</li>
+            <li><strong>R / R' / R2:</strong> الوجه الأيمن (أحمر)</li>
+            <li><strong>L / L' / L2:</strong> الوجه الأيسر (برتقالي)</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
